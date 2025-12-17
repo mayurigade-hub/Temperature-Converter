@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Temperature Converter</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- ================= HOME VIEW ================= -->
+    <section id="home-view" class="view active">
+      <header class="main-header">
+        <h1>Temperature Converter</h1>
+        <p>Select a conversion type below</p>
+      </header>
+
+      <div class="cards-grid">
+        <div class="card nav-card" data-target="celsius-view">
+          <div class="icon">°C</div>
+          <h2>From Celsius</h2>
+          <p>Convert Celsius to Fahrenheit & Kelvin</p>
+        </div>
+
+        <div class="card nav-card" data-target="fahrenheit-view">
+          <div class="icon">°F</div>
+          <h2>From Fahrenheit</h2>
+          <p>Convert Fahrenheit to Celsius & Kelvin</p>
+        </div>
+
+        <div class="card nav-card" data-target="kelvin-view">
+          <div class="icon">K</div>
+          <h2>From Kelvin</h2>
+          <p>Convert Kelvin to Celsius & Fahrenheit</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CELSIUS VIEW ================= -->
+    <section id="celsius-view" class="view hidden">
+      <div class="card converter-card">
+        <button class="back-btn" data-target="home-view">← Back</button>
+        <h2>Celsius Converter</h2>
+
+        <div class="input-group">
+          <label>Celsius Temperature (°C)</label>
+          <input
+            type="number"
+            id="input-celsius"
+            placeholder="e.g. 25"
+            step="any"
+          />
+        </div>
+
+        <div class="results-container">
+          <div class="result-box">
+            <span class="label">Fahrenheit</span>
+            <span class="value" id="output-c-to-f">--</span>
+          </div>
+          <div class="result-box">
+            <span class="label">Kelvin</span>
+            <span class="value" id="output-c-to-k">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAHRENHEIT VIEW ================= -->
+    <section id="fahrenheit-view" class="view hidden">
+      <div class="card converter-card">
+        <button class="back-btn" data-target="home-view">← Back</button>
+        <h2>Fahrenheit Converter</h2>
+
+        <div class="input-group">
+          <label>Fahrenheit Temperature (°F)</label>
+          <input
+            type="number"
+            id="input-fahrenheit"
+            placeholder="e.g. 77"
+            step="any"
+          />
+        </div>
+
+        <div class="results-container">
+          <div class="result-box">
+            <span class="label">Celsius</span>
+            <span class="value" id="output-f-to-c">--</span>
+          </div>
+          <div class="result-box">
+            <span class="label">Kelvin</span>
+            <span class="value" id="output-f-to-k">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KELVIN VIEW ================= -->
+    <section id="kelvin-view" class="view hidden">
+      <div class="card converter-card">
+        <button class="back-btn" data-target="home-view">← Back</button>
+        <h2>Kelvin Converter</h2>
+
+        <div class="input-group">
+          <label>Kelvin Temperature (K)</label>
+          <input
+            type="number"
+            id="input-kelvin"
+            placeholder="e.g. 300"
+            step="any"
+          />
+        </div>
+
+        <div class="results-container">
+          <div class="result-box">
+            <span class="label">Celsius</span>
+            <span class="value" id="output-k-to-c">--</span>
+          </div>
+          <div class="result-box">
+            <span class="label">Fahrenheit</span>
+            <span class="value" id="output-k-to-f">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* ================= GLOBAL RESET ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #333;
+}
+
+/* ================= APP CONTAINER ================= */
+.app-container {
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+}
+
+/* ================= VIEW TRANSITIONS ================= */
+.view {
+  display: none;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.view.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= HOME HEADER ================= */
+.main-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: white;
+}
+
+.main-header h1 {
+  font-size: 2.8rem;
+  font-weight: 600;
+}
+
+.main-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* ================= HOME CARDS (ONE ROW) ================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+
+/* ================= NAVIGATION CARDS ================= */
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 2.2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.nav-card .icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  color: #667eea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0 auto 1.2rem;
+}
+
+.nav-card h2 {
+  font-size: 1.25rem;
+  color: #2d3748;
+  margin-bottom: 0.4rem;
+}
+
+.nav-card p {
+  font-size: 0.92rem;
+  color: #718096;
+}
+
+/* ================= CONVERTER CARD ================= */
+.converter-card {
+  background: white;
+  border-radius: 24px;
+  padding: 4rem 2.7rem 2.7rem; /* space for back button */
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ================= BACK BUTTON (FIXED LEFT) ================= */
+.back-btn {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: none;
+  border: none;
+  color: #667eea;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+/* ================= CONVERTER TITLE ================= */
+.converter-card h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.6rem;
+  color: #2d3748;
+}
+
+/* ================= INPUT ================= */
+.input-group {
+  margin-bottom: 2rem;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+  color: #4a5568;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  font-size: 1.1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:hover {
+  border-color: #764ba2;
+}
+
+.input-group input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+/* ================= RESULTS ================= */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+/* ================= RESULT BOX (PREMIUM) ================= */
+.result-box {
+  background: linear-gradient(135deg, #f8faff, #eef2ff);
+  border-radius: 16px;
+  padding: 1.25rem 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 22px rgba(102, 126, 234, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.result-box:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 22px 40px rgba(102, 126, 234, 0.3);
+}
+
+.result-box .label {
+  color: #5a67d8;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.result-box .value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* ================= ERROR ================= */
+.error-message {
+  color: #e53e3e;
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 800px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-header h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* ================= IMPRESSIVE HOVER EFFECT ================= */
+
+/* Normal state (already clean, no change needed) */
+.nav-card {
+  transition: 
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Hover: lift + glow */
+.nav-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(102, 126, 234, 0.15);
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f8faff 100%
+  );
+}
+
+/* Icon animation */
+.nav-card .icon {
+  transition: 
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.nav-card:hover .icon {
+  transform: scale(1.15);
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.45);
+}
+
+/* Heading emphasis */
+.nav-card h2 {
+  transition: color 0.3s ease;
+}
+
+.nav-card:hover h2 {
+  color: #4c51bf;
+}
+
+/* Description soft highlight */
+.nav-card p {
+  transition: color 0.3s ease;
+}
+
+.nav-card:hover p {
+  color: #4a5568;
+}
